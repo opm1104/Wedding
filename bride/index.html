@@ -236,13 +236,22 @@ function hero(t){const T=calm?99:t-5,n=now();
  fade($('#j1'),.1,.8,2.6,3.1,T);fade($('#j2'),3.2,3.9,5.7,6.2,T);fade($('#j3'),6.3,7,9.1,9.6,T);fade($('#nm'),9.6,10.5,1e9,1e9+1,T);$('#scr').style.opacity=sm(10.4,11,T);if(!calm)arr.forEach((e,i)=>{const v=(n/1.25-i*.17+9)%1;e.style.transform=`translateY(${9*sin(v*PI)}px)`;e.style.opacity=.6+.4*Math.pow(max(0,sin(v*PI)),1.5)})}
 // reveal on scroll
 const rv=$$('.rv');function reveal(n){for(const e of rv){if(e._d)continue;if(!e._t){const b=e.getBoundingClientRect();if(open0===null||b.top>HH*.93||b.bottom<-400)continue;e._t=n}const k=calm?1:sm(0,.6,n-e._t);e.style.opacity=k;e.style.translate=`0 ${26*(1-k)}px`;if(k>=1){e._d=1;e.style.translate='none'}}}
-// reply: writes the guest's answer into a WhatsApp message
+// reply: saves the guest's answer to the replies app.
+// Set RSVP_API to https://<your-replies-app>/api/rsvp ; while it is empty, replies go by WhatsApp.
+const RSVP_API='';
 const RSVP='Apekshakumari and Om Prakash',WA='919967219428';
 {const a={j:null,n:2,d:null},say=t=>$('#rm').textContent=t,pick=(q,f)=>$$(q+' button').forEach(b=>b.onclick=()=>{$$(q+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));f(b.dataset.v);say('')});
  pick('#rj',v=>{a.j=v;$('#ry').hidden=v=='No'});pick('#rd',v=>{a.d=v;$('#ro').hidden=v!==''});
  const step=k=>()=>{a.n=min(50,max(1,a.n+k));$('#rc').textContent=a.n};$('#r\\-').onclick=step(-1);$('#r\\+').onclick=step(1);
- $('#rg').onclick=e=>{const name=$('#rn').value.trim(),o=$('#ro').value,d=a.d===''?(o?`${+o.slice(8)} ${['January','February','March','April','May','June','July','August','September','October','November','December'][+o.slice(5,7)-1]} ${o.slice(0,4)}`:null):a.d;
+ if(RSVP_API){$('#rg').textContent='Send reply';$('#rg').href='#rs';$('#rg').removeAttribute('target');$('#rg').setAttribute('role','button')}
+ let busy=false,sent=false;
+ $('#rg').onclick=e=>{if(RSVP_API){e.preventDefault();if(busy||sent)return}const name=$('#rn').value.trim(),o=$('#ro').value,d=a.d===''?(o?`${+o.slice(8)} ${['January','February','March','April','May','June','July','August','September','October','November','December'][+o.slice(5,7)-1]} ${o.slice(0,4)}`:null):a.d;
   const miss=!a.j?'Please choose Yes or Sorry above.':!name?'Please write your name.':a.j=='Yes'&&!d?'Please choose your date of arrival.':'';if(miss){e.preventDefault();say(miss);return}say('');
+  if(RSVP_API){busy=true;$('#rg').textContent='Sending…';
+   fetch(RSVP_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({side:'bride',name,coming:a.j,people:a.n,arrival:a.j=='Yes'?d:''})})
+   .then(r=>{if(!r.ok)throw 0;sent=true;$('#rg').textContent='Reply sent';$('#rm').style.color='#1b6b45';say('Thank you! Your reply has been received.')})
+   .catch(()=>{$('#rg').textContent='Send reply';$('#rm').style.color='';say('Could not send. Please try again.')})
+   .finally(()=>busy=false);return}
   $('#rg').href='https://wa.me/'+WA+'?text='+encodeURIComponent(`Namaste! Reply to the wedding invitation of ${RSVP}\n\nName: ${name}\nWill you join us: ${a.j=='Yes'?'Yes, with joy':'Sorry, we cannot come'}`+(a.j=='Yes'?`\nNumber of people: ${a.n}\nDate of arrival: ${d}`:''))}}
 // scratch cards
 let left=3,burst=[],doneAt=null;const cards=$$('.sc canvas').map(c=>{c.width=c.height=240;const x=c.getContext('2d');x.fillStyle='#dba13c';x.fillRect(0,0,240,240);x.fillStyle='#efc56a';for(let i=0;i<12;i++){x.save();x.translate(120,120);x.rotate(i*PI/6);x.beginPath();x.ellipse(0,-66,15,38,0,0,7);x.fill();x.restore()}x.fillStyle='#fff0c6';x.beginPath();x.arc(120,120,25,0,7);x.fill();x.strokeStyle='#b67a1e';x.lineWidth=4;x.beginPath();x.arc(120,120,110,0,7);x.stroke();x.globalCompositeOperation='destination-out';x.lineCap='round';x.lineWidth=52;let p=null,done=0;
