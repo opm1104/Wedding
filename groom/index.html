@@ -174,17 +174,17 @@ section.p{position:relative;overflow:hidden;padding:76px 26px;text-align:center}
 #rs button{min-height:46px;padding:8px 14px;border-radius:24px;border:1.5px solid #c79a4e;background:#fff;color:var(--wine);font:600 16.5px/1.2 Gel;cursor:pointer}
 #rs button[aria-pressed=true]{background:var(--wine);color:#fff3e4;border-color:var(--wine)}
 #rs input{width:100%;max-width:270px;height:48px;border:1.5px solid #c79a4e;border-radius:12px;background:#fff;color:var(--ink);font:600 16.5px/1.2 Gel;text-align:center;padding:0 10px;-webkit-appearance:none;appearance:none}
-#rs #rj button{padding:8px 12px;font-size:15px}#rs .st{display:flex;justify-content:center;align-items:center;gap:18px}#rs .st button{width:50px;height:50px;padding:0;font-size:28px;border-radius:50%}
+#rs .st{display:flex;justify-content:center;align-items:center;gap:18px}#rs .st button{width:50px;height:50px;padding:0;font-size:28px;border-radius:50%}
 #rs output{font:700 31px/1 Gel;color:var(--wine);min-width:46px;font-variant-numeric:lining-nums tabular-nums}
 #rs [hidden]{display:none!important}
 #rg{display:inline-block;margin-top:24px;background:#1b6b45;color:#fff;text-decoration:none;font:600 17px/1.2 Gel;padding:15px 24px;border-radius:30px}
 #rm{min-height:24px;margin-top:10px;font-size:16px;color:#a3261f}
 </style>
-<div class="rv" id="rs"><h2 style="font-size:38px">Will you join us?</h2>
+<div class="rv" id="rs"><h2 style="font-size:38px">Your arrival</h2>
 <p class="nj" style="margin-top:10px">Please reply with your name, the number of people coming and your date of arrival.</p>
-<div class="jo"><div class="ch" id="rj" role="group" aria-label="Will you join us?" style="margin-top:16px"><button type="button" aria-pressed="false" data-v="Yes">Yes, with joy</button><button type="button" aria-pressed="false" data-v="No">Sorry, we cannot</button></div>
+<div class="jo">
 <label for="rn">Your name</label><input id="rn" autocomplete="name" maxlength="60">
-<div id="ry"><div class="q" id="rq">Number of people</div><div class="st" role="group" aria-labelledby="rq"><button type="button" id="r-" aria-label="One person fewer">−</button><output id="rc" aria-live="polite">2</output><button type="button" id="r+" aria-label="One person more">+</button></div>
+<div id="ry"><div class="q" id="rq">Number of guests</div><div class="st" role="group" aria-labelledby="rq"><button type="button" id="r-" aria-label="One guest fewer">−</button><output id="rc" aria-live="polite">2</output><button type="button" id="r+" aria-label="One guest more">+</button></div>
 <div class="q" id="ra">Date of arrival</div><div class="ch" id="rd" role="group" aria-labelledby="ra"><button type="button" aria-pressed="false" data-v="11 February 2027">11 Feb</button><button type="button" aria-pressed="false" data-v="12 February 2027">12 Feb</button><button type="button" aria-pressed="false" data-v="13 February 2027">13 Feb</button><button type="button" aria-pressed="false" data-v="14 February 2027">14 Feb</button><button type="button" aria-pressed="false" data-v="">Other date</button></div>
 <input id="ro" type="date" min="2027-01-15" max="2027-02-14" value="2027-02-10" aria-label="Other date of arrival" hidden style="margin-top:12px"></div>
 <a id="rg" target="_blank" rel="noopener" href="https://wa.me/">Send reply on WhatsApp</a><p id="rm" role="status"></p></div></div></section>
@@ -239,19 +239,19 @@ const rv=$$('.rv');function reveal(n){for(const e of rv){if(e._d)continue;if(!e.
 // Set RSVP_API to https://<your-replies-app>/api/rsvp ; while it is empty, replies go by WhatsApp.
 const RSVP_API='';
 const RSVP='Om Prakash and Apekshakumari',WA='919438710284';
-{const a={j:null,n:2,d:null},say=t=>$('#rm').textContent=t,pick=(q,f)=>$$(q+' button').forEach(b=>b.onclick=()=>{$$(q+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));f(b.dataset.v);say('')});
- pick('#rj',v=>{a.j=v;$('#ry').hidden=v=='No'});pick('#rd',v=>{a.d=v;$('#ro').hidden=v!==''});
+{const a={n:2,d:null},say=t=>$('#rm').textContent=t,pick=(q,f)=>$$(q+' button').forEach(b=>b.onclick=()=>{$$(q+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));f(b.dataset.v);say('')});
+pick('#rd',v=>{a.d=v;$('#ro').hidden=v!==''});
  const step=k=>()=>{a.n=min(50,max(1,a.n+k));$('#rc').textContent=a.n};$('#r\\-').onclick=step(-1);$('#r\\+').onclick=step(1);
  if(RSVP_API){$('#rg').textContent='Send reply';$('#rg').href='#rs';$('#rg').removeAttribute('target');$('#rg').setAttribute('role','button')}
  let busy=false,sent=false;
  $('#rg').onclick=e=>{if(RSVP_API){e.preventDefault();if(busy||sent)return}const name=$('#rn').value.trim(),o=$('#ro').value,d=a.d===''?(o?`${+o.slice(8)} ${['January','February','March','April','May','June','July','August','September','October','November','December'][+o.slice(5,7)-1]} ${o.slice(0,4)}`:null):a.d;
-  const miss=!a.j?'Please choose Yes or Sorry above.':!name?'Please write your name.':a.j=='Yes'&&!d?'Please choose your date of arrival.':'';if(miss){e.preventDefault();say(miss);return}say('');
+  const miss=!name?'Please write your name.':!d?'Please choose your date of arrival.':'';if(miss){e.preventDefault();say(miss);return}say('');
   if(RSVP_API){busy=true;$('#rg').textContent='Sending…';
-   fetch(RSVP_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({side:'groom',name,coming:a.j,people:a.n,arrival:a.j=='Yes'?d:''})})
+   fetch(RSVP_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({side:'groom',name,people:a.n,arrival:d})})
    .then(r=>{if(!r.ok)throw 0;sent=true;$('#rg').textContent='Reply sent';$('#rm').style.color='#1b6b45';say('Thank you! Your reply has been received.')})
    .catch(()=>{$('#rg').textContent='Send reply';$('#rm').style.color='';say('Could not send. Please try again.')})
    .finally(()=>busy=false);return}
-  $('#rg').href='https://wa.me/'+WA+'?text='+encodeURIComponent(`Namaste! Reply to the wedding invitation of ${RSVP}\n\nName: ${name}\nWill you join us: ${a.j=='Yes'?'Yes, with joy':'Sorry, we cannot come'}`+(a.j=='Yes'?`\nNumber of people: ${a.n}\nDate of arrival: ${d}`:''))}}
+  $('#rg').href='https://wa.me/'+WA+'?text='+encodeURIComponent(`Namaste! Reply to the wedding invitation of ${RSVP}\n\nName: ${name}\nNumber of guests: ${a.n}\nDate of arrival: ${d}`)}}
 // scratch cards
 let left=3,burst=[],doneAt=null;const cards=$$('.sc canvas').map(c=>{c.width=c.height=240;const x=c.getContext('2d');x.fillStyle='#dba13c';x.fillRect(0,0,240,240);x.fillStyle='#efc56a';for(let i=0;i<12;i++){x.save();x.translate(120,120);x.rotate(i*PI/6);x.beginPath();x.ellipse(0,-66,15,38,0,0,7);x.fill();x.restore()}x.fillStyle='#fff0c6';x.beginPath();x.arc(120,120,25,0,7);x.fill();x.strokeStyle='#b67a1e';x.lineWidth=4;x.beginPath();x.arc(120,120,110,0,7);x.stroke();x.globalCompositeOperation='destination-out';x.lineCap='round';x.lineWidth=52;let p=null,done=0;
  const fin=()=>{if(done)return;done=1;c._f=now();const b=c.getBoundingClientRect(),m=pt.getBoundingClientRect();pop(b.left+b.width/2-m.left,b.top+b.height/2-m.top,16);if(!--left){doneAt=now();$('#rl').style.visibility='hidden';for(let i=0;i<5;i++)pop(W*(i+.5)/5,HH*.4,16)}};

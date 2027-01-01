@@ -32,16 +32,14 @@ module.exports = async (req, res) => {
     if (req.method === 'POST') {
       const b = req.body || {};
       const name = String(b.name || '').trim().slice(0, 60);
-      const coming = b.coming === 'Yes';
       const people = Number(b.people);
       const arrival = String(b.arrival || '').trim().slice(0, 40);
-      const valid = ['groom', 'bride'].includes(b.side) && name && ['Yes', 'No'].includes(b.coming) &&
-        (!coming || (Number.isInteger(people) && people >= 1 && people <= 50 && arrival));
+      const valid = ['groom', 'bride'].includes(b.side) && name && arrival &&
+        Number.isInteger(people) && people >= 1 && people <= 50;
       if (!valid) return res.status(400).json({ error: 'Invalid reply' });
       if (await redis('LLEN', KEY) >= MAX_REPLIES) return res.status(429).json({ error: 'Reply list is full' });
       await redis('RPUSH', KEY, JSON.stringify({
-        at: new Date().toISOString(), side: b.side, name, coming: b.coming,
-        people: coming ? people : 0, arrival: coming ? arrival : '',
+        at: new Date().toISOString(), side: b.side, name, people, arrival,
       }));
       return res.status(201).json({ ok: true });
     }

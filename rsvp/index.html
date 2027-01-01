@@ -31,7 +31,7 @@ th,td{border-bottom:1px solid #e6d3ad;padding:9px 8px;text-align:left}
   </div>
   <p><b id="totals"></b></p>
   <div class="wrap"><table>
-    <thead><tr><th>Name</th><th>Side</th><th>Coming</th><th>People</th><th>Arrival</th><th>Replied</th></tr></thead>
+    <thead><tr><th>Name</th><th>Side</th><th>Guests</th><th>Arrival</th><th>Replied</th></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
 </main>
@@ -39,11 +39,11 @@ th,td{border-bottom:1px solid #e6d3ad;padding:9px 8px;text-align:left}
 const $ = id => document.getElementById(id);
 let all = [];
 const shown = () => all.filter(r => !$('side').value || r.side === $('side').value);
-const cells = r => [r.name, r.side, r.coming, r.people, r.arrival, new Date(r.at).toLocaleString()];
+const cells = r => [r.name, r.side, r.people, r.arrival, new Date(r.at).toLocaleString()];
 
 function draw() {
-  const list = shown(), yes = list.filter(r => r.coming === 'Yes');
-  $('totals').textContent = `${list.length} replies, ${yes.length} coming, ${yes.reduce((n, r) => n + r.people, 0)} people`;
+  const list = shown();
+  $('totals').textContent = `${list.length} replies, ${list.reduce((n, r) => n + r.people, 0)} guests`;
   $('rows').replaceChildren(...list.slice().reverse().map(r => {
     const tr = document.createElement('tr');
     for (const v of cells(r)) tr.insertCell().textContent = v;
@@ -73,7 +73,7 @@ $('side').onchange = draw;
 $('csv').onclick = () => {
   // a leading quote stops spreadsheets from running a guest's text as a formula
   const cell = v => `"${String(v).replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`;
-  const text = [['Name', 'Side', 'Coming', 'People', 'Arrival', 'Replied'], ...shown().map(cells)]
+  const text = [['Name', 'Side', 'Guests', 'Arrival', 'Replied'], ...shown().map(cells)]
     .map(row => row.map(cell).join(',')).join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/csv' }));
