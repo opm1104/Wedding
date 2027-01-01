@@ -47,6 +47,12 @@ button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .stage{position:absolute;left:50%;transform-origin:0 0}
 .stage>*{position:absolute}
 </style></head><body class="shut"><main>
+<div id="load" role="status">Opening your invitation…</div>
+<style>#load{display:none}.js #load{display:flex;position:fixed;inset:0;z-index:30;align-items:center;justify-content:center;background:#26382c;color:#fff7e6;font:600 18px/1.4 Gel,serif;text-align:center;padding:24px}</style>
+<script>
+// keep the envelope covered until the whole page has arrived and its pictures can be painted
+addEventListener('load',()=>Promise.all([...document.querySelectorAll('#env img')].map(i=>i.decode().catch(()=>{}))).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById('load').remove()))));
+</script>
 
 <style>
 #env{position:fixed;inset:0;z-index:20;background:#26382c;cursor:pointer;border:0;padding:0;width:100%}
