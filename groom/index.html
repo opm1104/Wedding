@@ -201,7 +201,7 @@ section.p{position:relative;overflow:hidden;padding:76px 26px;text-align:center}
 <p class="nj" style="margin-top:10px">Please reply with your name, the number of people coming and your date of arrival.</p>
 <div class="jo">
 <label for="rn">Your name</label><input id="rn" autocomplete="name" maxlength="60">
-<div id="ry"><div class="q" id="rq">Number of guests</div><div class="st" role="group" aria-labelledby="rq"><button type="button" id="r-" aria-label="One guest fewer">−</button><output id="rc" aria-live="polite">2</output><button type="button" id="r+" aria-label="One guest more">+</button></div>
+<div id="ry"><div class="q" id="rq">Number of guests</div><div class="st" role="group" aria-labelledby="rq"><button type="button" id="r-" aria-label="One guest fewer">−</button><output id="rc" aria-live="polite">1</output><button type="button" id="r+" aria-label="One guest more">+</button></div>
 <div class="q" id="ra">Date of arrival</div><div class="ch" id="rd" role="group" aria-labelledby="ra"><button type="button" aria-pressed="false" data-v="11 February 2027">11 Feb</button><button type="button" aria-pressed="false" data-v="12 February 2027">12 Feb</button><button type="button" aria-pressed="false" data-v="13 February 2027">13 Feb</button><button type="button" aria-pressed="false" data-v="14 February 2027">14 Feb</button><button type="button" aria-pressed="false" data-v="">Other date</button></div>
 <input id="ro" type="date" min="2027-01-15" max="2027-02-14" value="2027-02-10" aria-label="Other date of arrival" hidden style="margin-top:12px"></div>
 <button type="button" id="rg">Submit</button><p id="rm" role="status"></p></div></div></section>
@@ -255,7 +255,7 @@ const rv=$$('.rv');function reveal(n){for(const e of rv){if(e._d)continue;if(!e.
 // reply: saves the guest's RSVP to the replies app.
 // Set RSVP_API to https://<your-replies-app>/api/rsvp ; RSVPs cannot be submitted while it is empty.
 const RSVP_API='';
-{const a={n:2,d:null},say=t=>$('#rm').textContent=t,pick=(q,f)=>$$(q+' button').forEach(b=>b.onclick=()=>{$$(q+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));f(b.dataset.v);say('')});
+{const a={n:1,d:null},say=t=>$('#rm').textContent=t,pick=(q,f)=>$$(q+' button').forEach(b=>b.onclick=()=>{$$(q+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));f(b.dataset.v);say('')});
 pick('#rd',v=>{a.d=v;$('#ro').hidden=v!==''});
  const step=k=>()=>{a.n=min(50,max(1,a.n+k));$('#rc').textContent=a.n};$('#r\\-').onclick=step(-1);$('#r\\+').onclick=step(1);
  let busy=false,sent=false;
