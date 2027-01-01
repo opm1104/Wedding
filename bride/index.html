@@ -254,7 +254,7 @@ function hero(t){const T=calm?99:t-5,n=now();
 const rv=$$('.rv');function reveal(n){for(const e of rv){if(e._d)continue;if(!e._t){const b=e.getBoundingClientRect();if(open0===null||b.top>HH*.93||b.bottom<-400)continue;e._t=n}const k=calm?1:sm(0,.6,n-e._t);e.style.opacity=k;e.style.translate=`0 ${26*(1-k)}px`;if(k>=1){e._d=1;e.style.translate='none'}}}
 // reply: saves the guest's RSVP to the replies app.
 // Set RSVP_API to https://<your-replies-app>/api/rsvp ; RSVPs cannot be submitted while it is empty.
-const RSVP_API='';
+const RSVP_API='https://wedding-rsvp-omapeksha.vercel.app/api/rsvp';
 {const a={n:1,d:null},say=t=>$('#rm').textContent=t,pick=(q,f)=>$$(q+' button').forEach(b=>b.onclick=()=>{$$(q+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));f(b.dataset.v);say('')});
 pick('#rd',v=>{a.d=v;$('#ro').hidden=v!==''});
  const step=k=>()=>{a.n=min(50,max(1,a.n+k));$('#rc').textContent=a.n};$('#r\\-').onclick=step(-1);$('#r\\+').onclick=step(1);
