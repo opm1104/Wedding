@@ -20,4 +20,4 @@ A third Vercel project that stores guests' replies and shows them.
    `https://<that project's address>/api/rsvp`.
 
 Open the project's address and enter the password to see the replies.
-While `RSVP_API` is empty, the invitations send replies by WhatsApp.
+While `RSVP_API` is empty, guests cannot submit the RSVP form.
